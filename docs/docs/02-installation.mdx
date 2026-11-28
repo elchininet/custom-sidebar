@@ -2,10 +2,6 @@
 sidebar_position: 2
 ---
 
-import InstallThrougMarketplaceExample from '@site/docs/_partials/02-installation/_installation-trough-marketplace.mdx';
-import InstallThroughHacsExample from '@site/docs/_partials/02-installation/_installation-trough-hacs.mdx';
-import InstallationManualExample from '@site/docs/_partials/02-installation/_installation-manual.mdx';
-
 # Installation
 
 :::warning[Important]
@@ -32,7 +28,7 @@ If you have `Home Assistant` `2026.8.0` or greater installed, the minimum compat
 
 :::
 
-You can install the plugin manually or through [Marketplace] (former [HACS]), not both. **If you install the plugin using the two installations methods you could have issues or errors**. Pick one of the installations method below.
+You can install the plugin manually or through [Marketplace] (former [HACS]). Pick one of the installations method below.
 
 ### Installation through Marketplace (recommended)
 
@@ -54,20 +50,6 @@ If you have not disabled the [My Home Assistant] integration, just click on [thi
 
 1. On the plugin page, click on the `Install` button
 2. Click on `Install` in the more-info dialog
-3. When the plugin is already installed, add the url of the plugin bundle as an [extra_module_url] in your `configuration.yaml`:
-
-<InstallThrougMarketplaceExample />
-
-4. Restart Home Assistant
-
-:::warning[Important]
-
-1. Do not get creative with the path of the plugin, use the provided one. The [local custom path](https://www.home-assistant.io/integrations/http/#hosting-files) will be there even if you cannot see it in your filesystem. If the previous statetement is not clear enough: Do not use a path using your `config` or `www` directories because it will not work.
-2. Make sure that you add `custom-sidebar-plugin.js` file and not `custom-sidebar.js`
-3. Using Dashboard/lovelace resources in the GUI is not the same as extra_module_url
-4. Do not forget to restart Home Assistant.
-
-:::
 
 ### Installation through HACS (deprecated)
 
@@ -88,48 +70,15 @@ If you have not disabled the [My Home Assistant] integration, just click on [thi
 
 1. On the plugin page, click on the `Download` yellow button in the bottom-right corner
 2. Click on `Download` in the more-info dialog
-3. When the plugin is already downloaded, add the url of the plugin bundle as an [extra_module_url] in your `configuration.yaml`:
-
-<InstallThroughHacsExample />
-
-4. Restart Home Assistant
-
-:::warning[Important]
-
-1. Do not get creative with the path of the plugin, use the provided one. If you have `HACS` installed [the hacsfiles custom path](https://www.hacs.xyz/docs/use/repositories/type/dashboard/#custom-features-for-files-stored-under-hacsfiles) will be there even if you cannot see it in your filesystem. If the previous statetement is not clear enough: Do not use a path using your `config` or `www` directories because it will not work.
-2. Make sure that you add `custom-sidebar-plugin.js` file and not `custom-sidebar.js`
-3. Using Dashboard/lovelace resources in the GUI is not the same as extra_module_url
-4. Do not forget to restart Home Assistant.
-
-:::
 
 ### Manual installation
 
 1. Download the latest [custom-sidebar release]
-2. Copy `custom-sidebar-plugin.js` into `<config directory>/www/`
-3. Add the url of the plugin as an [extra_module_url] in your `configuration.yaml`:
-
-<InstallationManualExample />
-
-4. Restart Home Assistant
-
-:::warning[Important]
-
-1. The path `/local` makes reference to your public folder `<config directory>/www`. Use the `/local` path, do not use a path using your `config` or `www` directories because it will not work.
-2. Make sure that you copy `custom-sidebar-plugin.js` file and not `custom-sidebar.js`
-3. Using Dashboard/lovelace resources in the GUI is not the same as extra_module_url
-4. Do not forget to restart Home Assistant.
-
-:::
-
-:::tip
-
-It is recommendable that you add the plugin's version at the end of the URL as a parameter (e.g. `?v=1.0.0`) to force Home Assistant to load the new version instead of a version stored in cache. This step is not mandatory, but if you start suffering from caching issues, this would be one of the first steps to perform.
-
-:::
+2. Create a `community` folder inside the `<config directory>/www` folder.
+3. Create a `custom-sidebar` folder inside the `community` folder.
+2. Copy `custom-sidebar-plugin-public.js` or `custom-sidebar-plugin-sensor.js` (depending on [your configuration file method](./03-configuration/01-configuration-file.mdx)) into the `custom-sidebar` folder.
 
 [Marketplace]: https://www.home-assistant.io/integrations/marketplace/
 [HACS]: https://hacs.xyz
 [My Home Assistant]: https://www.home-assistant.io/integrations/my/
-[extra_module_url]: https://www.home-assistant.io/integrations/frontend/#extra_module_url
 [custom-sidebar release]: https://github.com/elchininet/custom-sidebar/releases

@@ -1,0 +1,15 @@
+```yaml title="configuration.yaml"
+command_line:
+  - sensor:
+      unique_id: custom_sidebar_configuration
+      name: Custom Sidebar Configuration
+      command: |
+        python3 -c '
+        import json
+        from homeassistant.util.yaml import load_yaml
+        config = load_yaml("/config/custom-sidebar-config.yaml")
+        print(json.dumps({"config": config}, default=str))'
+      value_template: "OK"
+      json_attributes:
+        - config
+```

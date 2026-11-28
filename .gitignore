@@ -1,8 +1,5 @@
 /node_modules
 .DS_Store
-/.yalc
-/yalc.lock
-.DS_Store
 .hass/config/www/custom-sidebar-plugin.js
 /.nyc_output
 /test-results/

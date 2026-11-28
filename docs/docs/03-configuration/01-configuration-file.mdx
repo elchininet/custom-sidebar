@@ -2,23 +2,80 @@
 sidebar_position: 1
 ---
 
-# Configuration File
+import CommandLineSensor from '@site/docs/_partials/03-configuration/01-configuration-file/_command-line-sensor.mdx';
+import PluginPublic from '@site/docs/_partials/03-configuration/01-configuration-file/_plugin-public.mdx';
+import PluginSensor from '@site/docs/_partials/03-configuration/01-configuration-file/_plugin-sensor.mdx';
 
-Add a file named `custom-sidebar-config.yaml` into your `<config directory>/www/` directory. It is recommendable that you copy the [example custom-sidebar-config.yaml] file and modify it to match your needs. Begin with the simplest configuration and start to extend it step by step, in that way if you suffer any issue, it is easy to identify with which code block it started.
+# Configuration file
+
+Custom Sidebar offers two ways to provide the configuration file. You can provide the configuration through a public `YAML` file (easier to configure) or you can provide the configuration through a [command_line] sensor that reads the configuration file from the `config` folder (more secure). You need to provide the configuration using only one of the provided methods, not both.
 
 :::info
 
-Delete or edit the `id` parameter of the example configuration. It is there just to detect if you have not edited the example configuration.
+If your Home Assistant instance is not exposed to the internet or if you don't plan to put sensitive data in your configuration, you can use the public `YAML` file without any risk. But if your instance is exposed to the internet, or if it contains usernames or templates with devices or entities names, it is reccommended to create the configuration through a [command_line] sensor to avoid making your configuration publicly accesible.
 
 :::
 
-:::tip
+:::tip[Tips]
 
-If you want to check an extensive sidebar configuration which uses custom styles, variables and templates, check [@Mariusthvdb]'s [custom-sidebar-config.yaml].
+1. It is recommendable that you copy the [example custom-sidebar-config.yaml] file and modify it to match your needs.
+2. Delete or edit the `id` parameter of the example configuration. It is there just to detect if you have not edited the example configuration.
+3. Begin with the simplest configuration and start to extend it step by step, in that way if you suffer any issue, it is easy to identify with which code block it started.
+4. If you want to check an extensive sidebar configuration which uses custom styles, variables and templates, check [@Mariusthvdb]'s [custom-sidebar-config.yaml].
 
 :::
 
+## Using a public YAML file configuration
+
+1. Add a file named `custom-sidebar-config.yaml` into your `<config directory>/www/` directory.
+2. Add the url of the public plugin bundle as an [extra_module_url] in your `configuration.yaml`:
+
+<PluginPublic />
+
+4. Restart Home Assistant
+
+:::warning[Important]
+
+1. Do not get creative with the path of the plugin, use the provided one. The [local custom path] will be there even if you cannot see it in your filesystem. If the previous statetement is not clear enough: Do not use a path using your `config` or `www` directories because it will not work.
+2. Make sure that you add `custom-sidebar-plugin-public.js` file and not `custom-sidebar.js` or `custom-sidebar-plugin-sensor.js`
+3. Using Dashboard/lovelace resources in the GUI is not the same as extra_module_url
+4. Do not forget to restart Home Assistant.
+
+:::
+
+## Using a command_line sensor configuration
+
+1. Add a file named `custom-sidebar-config.yaml` into your `<config directory>/` directory.
+2. Create a `command_line` sensor in your `configuration.yaml`:
+
+<CommandLineSensor />
+
+3. Add the url of the sensor plugin bundle as an [extra_module_url] in your `configuration.yaml`:
+
+<PluginSensor />
+
+4. Restart Home Assistant
+
+:::warning[Important]
+
+1. Do not get creative with the path of the plugin, use the provided one. The [local custom path] will be there even if you cannot see it in your filesystem. If the previous statetement is not clear enough: Do not use a path using your `config` or `www` directories because it will not work.
+2. Make sure that you add `custom-sidebar-plugin-sensor.js` file and not `custom-sidebar.js` or `custom-sidebar-plugin-public.js`
+3. Using Dashboard/lovelace resources in the GUI is not the same as extra_module_url
+4. Do not forget to restart Home Assistant.
+
+:::
+
+:::tip[Tips]
+
+1. By default, the `command_line` sensor will be updated every 30 seconds, so if you make changes in the `YAML` configuration file, you will not be able to see those changes until the sensor is updated.
+2. If you don't plan to update your configuration too often, you can add the [scan_interval](https://www.home-assistant.io/integrations/command_line/#scan_interval) option with a value of `86400` (24 hours).
+3. To force an update of the `command_line` sensor, you can go to the `Tools > Actions` dashboard and execute the `homeassistant.update_entity` action sending `sensor.custom_sidebar_configuration` as `entity_id`.
+
+:::
+
+[command_line]: https://www.home-assistant.io/integrations/command_line/#sensor
 [extra_module_url]: https://www.home-assistant.io/integrations/frontend/#extra_module_url
 [example custom-sidebar-config.yaml]: https://raw.githubusercontent.com/elchininet/custom-sidebar/master/custom-sidebar-config.yaml
 [@Mariusthvdb]: https://github.com/Mariusthvdb
 [custom-sidebar-config.yaml]: https://gist.github.com/Mariusthvdb/b5ba9b8e2baf6a4e503fda2a3c3f9f1f
+[local custom path]: https://www.home-assistant.io/integrations/http/#hosting-files

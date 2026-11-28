@@ -69,6 +69,7 @@ jobs:
         with:
           files: |
             dist/custom-sidebar.js
-            dist/custom-sidebar-plugin.js
+            dist/custom-sidebar-plugin-public.js
+            dist/custom-sidebar-plugin-sensor.js
           body: |
             ${{ steps.build_changelog.outputs.changelog }}
