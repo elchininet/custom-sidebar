@@ -3,6 +3,7 @@ import json from '@rollup/plugin-json';
 import terser from '@rollup/plugin-terser';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
 import istanbul from 'rollup-plugin-istanbul';
+import alias from '@rollup/plugin-alias';
 
 const bundlePlugins = [
     nodeResolve(),
@@ -28,7 +29,25 @@ export default [
         plugins: bundlePlugins,
         input: 'src/custom-sidebar.ts',
         output: {
-            file: 'dist/custom-sidebar-plugin.js',
+            file: 'dist/custom-sidebar-plugin-public.js',
+            format: 'iife'
+        }
+    },
+    {
+        plugins: [
+            alias({
+                entries: [
+                    {
+                        find: '@fetcher/public',
+                        replacement: '@fetcher/sensor'
+                    }
+                ]
+            }),
+            ...bundlePlugins
+        ],
+        input: 'src/custom-sidebar.ts',
+        output: {
+            file: 'dist/custom-sidebar-plugin-sensor.js',
             format: 'iife'
         }
     },

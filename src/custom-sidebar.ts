@@ -49,7 +49,7 @@ import {
     SIDEBAR_OPTIONS_VARIABLES_MAP,
     WEBSOCKET_RUNNING
 } from '@constants';
-import { fetchConfig } from '@fetcher';
+import { fetchConfig } from '@fetcher/public';
 import { Subscribers } from '@subscribers';
 import {
     Logger,
