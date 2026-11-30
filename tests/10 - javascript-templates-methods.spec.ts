@@ -873,6 +873,8 @@ test.describe('methods in JavaScript templates', () => {
 
         await navigateHome(page);
 
+        await page.waitForTimeout(1000);
+
         expect(sidebarItem).not.toHaveClass(SELECTED_CLASSNAME);
         expect(sidebarItem).toHaveAttribute('tabIndex', '-1');
 

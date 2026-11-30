@@ -119,6 +119,12 @@ class CustomSidebar {
                     }
                 );
 
+                this._partialPanelResolver.element.then(() => {
+                    this._huiViewContainerObserver = new MutationObserver(
+                        this._watchHuiViewContainer.bind(this)
+                    );
+                });
+
                 this._process(config);
 
             },
@@ -130,10 +136,6 @@ class CustomSidebar {
         selector.addEventListener(
             HAQuerySelectorEvent.ON_PANEL_LOAD,
             this._panelLoaded.bind(this)
-        );
-
-        this._huiViewContainerObserver = new MutationObserver(
-            this._watchHuiViewContainer.bind(this)
         );
 
         this._styleManager = new HomeAssistantStylesManager({
