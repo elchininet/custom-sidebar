@@ -79,7 +79,7 @@ export const buildNavigateMethods = (sidebar: HAElement) => {
         navigate,
         activateItem: async (item: SidebarItem) => {
             // Small delay to avoid activating the item before the panel load logic runs
-            await new Promise((resolve) => setTimeout(resolve, 5));
+            await new Promise((resolve) => setTimeout(resolve, 50));
             const activeItem = await sidebar.selector.$.query(`${CUSTOM_ELEMENT.ITEM}.${CLASS.ITEM_SELECTED}`).element as HTMLElement;
 
             activeItem.classList.remove(CLASS.ITEM_SELECTED);
