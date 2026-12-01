@@ -6,42 +6,45 @@ import {
     NAMESPACE
 } from '@constants';
 import { validateConfig } from '@validators';
-import { randomId } from '@utilities';
+import { getHassConnectionPromise, randomId } from '@utilities';
+
+const fetchConfigYaml = async (): Promise<string> => {
+    const { conn } = await getHassConnectionPromise();
+    const connection = conn as typeof conn & {
+        sendMessagePromise<T>(message: { type: string }): Promise<T>;
+    };
+
+    try {
+        return await connection.sendMessagePromise<string>({ type: 'custom_sidebar_config/get' });
+    } catch (error) {
+        // Only installations without the companion integration use the public file.
+        if (!(typeof error === 'object' && error && 'code' in error && error.code === 'unknown_command')) {
+            const detail = typeof error === 'object' && error && 'message' in error
+                ? ` ${error.message}`
+                : '';
+            throw Error(`${NAMESPACE}: Could not load the private configuration.${detail}`);
+        }
+    }
+
+    const notFound = `${NAMESPACE}: Config file not found.\nMake sure you have a valid config in /config/www/${CONFIG_NAME}.yaml file.`;
+    const response = await fetch(`${CONFIG_PATH}.yaml?hash=${randomId()}`, { cache: 'no-store' })
+        .catch(() => { throw Error(notFound); });
+    if (!response.ok) {
+        throw Error(notFound);
+    }
+    return response.text();
+};
 
 export const fetchConfig = async (): Promise<Config> => {
-    const errorNotFound = `${NAMESPACE}: Config file not found.`;
-    const errorSuffix = `Make sure you have a valid config in /config/www/${CONFIG_NAME}.yaml file.`;
-    return new Promise<Config>((resolve) => {
-        fetch(
-            `${CONFIG_PATH}.yaml?hash=${randomId()}`,
-            {
-                cache: 'no-store'
-            }
-        )
-            .then((response: Response) => {
-                if (response.ok) {
-                    response
-                        .text()
-                        .then((yaml) => {
-                            return load(yaml);
-                        })
-                        .then((configResult: unknown) => {
-                            const config = configResult as Config;
-                            if (config.id?.startsWith('example')) {
-                                console.warn(`${NAMESPACE}: You seem to be using the example configuration.`);
-                            }
-                            validateConfig(config);
-                            resolve(config);
-                        })
-                        .catch((error: Error) => {
-                            throw Error(`${NAMESPACE}: ${error}`);
-                        });
-                } else {
-                    throw Error(`${errorNotFound}\n${errorSuffix}`);
-                }
-            })
-            .catch(() => {
-                throw Error(`${errorNotFound}\n${errorSuffix}`);
-            });
-    });
+    const yaml = await fetchConfigYaml();
+    try {
+        const config = load(yaml) as Config;
+        if (config?.id?.startsWith('example')) {
+            console.warn(`${NAMESPACE}: You seem to be using the example configuration.`);
+        }
+        validateConfig(config);
+        return config;
+    } catch (error) {
+        throw Error(`${NAMESPACE}: ${error}`);
+    }
 };

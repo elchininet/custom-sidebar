@@ -1,4 +1,5 @@
-import { test } from 'playwright-test-coverage';
+import { expect, test } from 'playwright-test-coverage';
+import { SELECTORS } from './constants';
 import {
     noCacheRoute,
     waitForWarning,
@@ -71,3 +72,40 @@ test('if the id is in the configuration it should throw a warning', async ({ pag
     await waitForWarning(page, `${ERROR_PREFIX} You seem to be using the example configuration.`);
 
 });
+
+for (const missing of [false, true]) {
+    test(missing ? 'does not fall back when the private file is missing' : 'applies the private configuration without fetching the public file', async ({ page }) => {
+        const publicRequests: string[] = [];
+        await page.route(CONFIG_PATH, async route => {
+            publicRequests.push(route.request().url());
+            await route.fulfill({ json: { title: 'Public sidebar', order: [] } });
+        });
+        await page.routeWebSocket('**/api/websocket', socket => {
+            const server = socket.connectToServer();
+            socket.onMessage(message => {
+                const { id, type } = JSON.parse(message.toString());
+                if (type !== 'custom_sidebar_config/get') {
+                    server.send(message);
+                    return;
+                }
+                socket.send(JSON.stringify({
+                    id,
+                    type: 'result',
+                    ...(missing
+                        ? { success: false, error: { code: 'not_found', message: 'Private configuration file not found.' } }
+                        : { success: true, result: 'title: Private sidebar\norder: []' })
+                }));
+            });
+        });
+
+        if (missing) {
+            const error = waithForError(page, `${ERROR_PREFIX} Could not load the private configuration. Private configuration file not found.`);
+            await page.goto('/');
+            await error;
+        } else {
+            await page.goto('/');
+            await expect(page.locator(SELECTORS.TITLE)).toContainText('Private sidebar');
+        }
+        expect(publicRequests).toEqual([]);
+    });
+}

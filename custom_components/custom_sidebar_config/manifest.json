@@ -1,0 +1,9 @@
+{
+  "domain": "custom_sidebar_config",
+  "name": "Custom Sidebar Config",
+  "codeowners": [],
+  "dependencies": ["websocket_api"],
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "version": "1.0.0"
+}

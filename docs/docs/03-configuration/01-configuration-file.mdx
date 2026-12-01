@@ -4,7 +4,22 @@ sidebar_position: 1
 
 # Configuration File
 
-Add a file named `custom-sidebar-config.yaml` into your `<config directory>/www/` directory. It is recommendable that you copy the [example custom-sidebar-config.yaml] file and modify it to match your needs. Begin with the simplest configuration and start to extend it step by step, in that way if you suffer any issue, it is easy to identify with which code block it started.
+Custom Sidebar can load its YAML from an authenticated Home Assistant WebSocket connection or from a public file under `/local/`. Use the authenticated option if you do not want unauthenticated visitors to download the configuration.
+
+## Authenticated configuration
+
+1. Copy the `custom_components/custom_sidebar_config` directory from the Custom Sidebar source repository into your Home Assistant configuration directory, preserving the `custom_components/custom_sidebar_config` path. This companion integration is installed separately from the frontend plugin.
+2. Move `custom-sidebar-config.yaml` from `<config directory>/www/` to `<config directory>/`. Keep the same filename and do not leave a copy in `www`.
+3. Add `custom_sidebar_config:` as a top-level key in Home Assistant's `configuration.yaml`.
+4. With the updated frontend plugin installed, check your Home Assistant configuration, restart Home Assistant, and refresh the browser. Confirm that your sidebar still applies the configuration and that an unauthenticated request to `/local/custom-sidebar-config.yaml` returns `404`.
+
+The companion integration returns the YAML to signed-in Home Assistant users, including non-admins. Do not put credentials in the YAML. If the companion integration is active but cannot read the file, the plugin reports an error instead of requesting the public file.
+
+## Public configuration
+
+Without the companion integration, add a file named `custom-sidebar-config.yaml` to `<config directory>/www/`. Anyone who can reach your Home Assistant instance can download this file without signing in.
+
+For either option, start with the [example custom-sidebar-config.yaml] file, keep your configuration simple initially, and add options as needed.
 
 :::info
 
