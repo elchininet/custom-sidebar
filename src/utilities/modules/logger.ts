@@ -11,7 +11,7 @@ export class Logger {
 
     static logVersionToConsole() {
         console.info(
-            `%c≡ ${NAMESPACE.toUpperCase()} %cv${version}`,
+            `%c≡ ${NAMESPACE.toUpperCase()} (%BUNDLE%)%cv${version}`,
             'font-weight: bold; background: #EEEEEE; color: #666666; padding: 2px 5px;',
             'font-weight: normal; background: #E87A24; color: #FFFFFF; padding: 2px 5px'
         );
