@@ -8,4 +8,18 @@ If the sidebar customisations work perfectly when you are connected through your
 
 First thing to make sure is that the cache is not coming from your device. If you are in a browser, open the developer console, go to the `Network` tab and check the checkbox labeled as `Disable cache`, refresh the browser multiple times with the developer console open and then check if the caching issues are solved. If the issue is only in the Companion App, consult [Issues with the Companion App](./issues-with-the-companion-app).
 
-If the caching issues don't go away, most of the time you can solve them uninstalling `custom-sidebar` entirely (you don't need to remove the configuration), remove the path to `custom-sidebar-plugin.js` in the `frontend > extra_module_url` entry in your configuration and restart `Home Assistant`. After restarting and checking that there is no any trace of `custom-sidebar`, then install the plugin again following [the installation instructions](../02-installation.mdx).
+If the caching issues don't go away, most of the time you can solve them uninstalling `custom-sidebar` entirely.
+
+### For public configuration
+
+1. You don't need to remove the configuration file from `<config directory>/www/` directory.
+2. Remove the path to `custom-sidebar-plugin-public.js` in the `frontend > extra_module_url` entry in your configuration.
+3. Restart `Home Assistant`.
+4. After restarting and checking that there is no any trace of `custom-sidebar`, then install the plugin again following [the installation instructions](../02-installation.mdx) and add the configuration back following [the configuration instructions](../03-configuration/01-configuration-file.mdx).
+
+### For sensor configuration
+
+1. Remove the `command_line` sensor in your configuration.
+2. Remove the path to `custom-sidebar-plugin-sensor.js` in the `frontend > extra_module_url` entry in your configuration.
+3. Restart `Home Assistant`.
+4. After restarting and checking that there is no any trace of `custom-sidebar`, then install the plugin again following [the installation instructions](../02-installation.mdx) and add the configuration back following [the configuration instructions](../03-configuration/01-configuration-file.mdx).
