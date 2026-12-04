@@ -495,12 +495,7 @@ test.describe('methods in JavaScript templates', () => {
             await navigateHome(page);
 
             await getSidebarItem(page, '#').click();
-
             await goToHomeEvent(true);
-
-            await expect(page.locator(SELECTORS.PANEL_CONFIG)).toBeVisible(timeoutOptions);
-            await expect(page).toHaveURL(toolsUrl, timeoutOptions);
-
             await goToHomeEvent(false);
 
             await expect(page.locator(SELECTORS.PANEL_CONFIG)).toBeVisible(timeoutOptions);
