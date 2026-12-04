@@ -6,7 +6,19 @@ import istanbul from 'rollup-plugin-istanbul';
 import alias from '@rollup/plugin-alias';
 import replace from '@rollup/plugin-replace';
 
-const BUNDLE_REPLACER = '%BUNDLE%';
+const REPLACERS = Object.freeze({
+    PUBLIC: 'PUBLIC',
+    SENSOR: 'SENSOR',
+    DEMO: 'DEMO'
+});
+
+const createReplacer = (replacer) => {
+    return replace({
+        '%BUNDLE%': replacer,
+        preventAssignment: true,
+        delimiters: ['', '']
+    });
+};
 
 const bundlePlugins = [
     nodeResolve(),
@@ -30,11 +42,7 @@ export default [
     },
     {
         plugins: [
-            replace({
-                [BUNDLE_REPLACER]: 'PUBLIC',
-                preventAssignment: true,
-                delimiters: ['', '']
-            }),
+            createReplacer(REPLACERS.PUBLIC),
             ...bundlePlugins
         ],
         input: 'src/custom-sidebar.ts',
@@ -45,11 +53,7 @@ export default [
     },
     {
         plugins: [
-            replace({
-                [BUNDLE_REPLACER]: 'SENSOR',
-                preventAssignment: true,
-                delimiters: ['', '']
-            }),
+            createReplacer(REPLACERS.SENSOR),
             alias({
                 entries: [
                     {
@@ -68,6 +72,7 @@ export default [
     },
     {
         plugins: [
+            createReplacer(REPLACERS.DEMO),
             nodeResolve(),
             json(),
             typescript({
