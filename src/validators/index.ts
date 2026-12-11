@@ -632,13 +632,10 @@ const validateConfigItem = (configItem: ConfigOrder): void => {
 
     validateBooleanOrStringOptions(
         configItem,
-        ['hide'],
-        `${ERROR_PREFIX} in ${configItem.item},`
-    );
-
-    validateBooleanOptions(
-        configItem,
-        ['divider'],
+        [
+            'divider',
+            'hide'
+        ],
         `${ERROR_PREFIX} in ${configItem.item},`
     );
 

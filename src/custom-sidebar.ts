@@ -746,7 +746,10 @@ class CustomSidebar {
                     }
 
                     if (orderItem.divider) {
-                        orderItem.element!.setAttribute(ATTRIBUTE.WITH_DIVIDER, ATTRIBUTE_VALUE.TRUE);
+                        this._subscribers.subscribeDivider(
+                            orderItem.element!,
+                            orderItem.divider
+                        );
                     }
 
                     if (orderItem.name) {

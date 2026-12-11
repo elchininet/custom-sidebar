@@ -383,6 +383,26 @@ export class Subscribers {
         }
     }
 
+    public subscribeDivider(
+        element: HTMLElement,
+        divider: boolean | string
+    ) {
+        if (isBoolean(divider)) {
+            element!.setAttribute(ATTRIBUTE.WITH_DIVIDER, ATTRIBUTE_VALUE.TRUE);
+        } else {
+            this._subscribeTemplate(
+                divider,
+                (rendered: string): void => {
+                    if (rendered === ATTRIBUTE_VALUE.TRUE) {
+                        element!.setAttribute(ATTRIBUTE.WITH_DIVIDER, ATTRIBUTE_VALUE.TRUE);
+                    } else {
+                        element!.removeAttribute(ATTRIBUTE.WITH_DIVIDER);
+                    }
+                }
+            );
+        }
+    }
+
     public subscribeTemplateVariableChanges<T, K extends keyof T>(
         config: T,
         element: HTMLElement,
