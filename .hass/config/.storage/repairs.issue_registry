@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "minor_version": 2,
+  "minor_version": 4,
   "key": "repairs.issue_registry",
   "data": {
     "issues": [
@@ -9,7 +9,9 @@
         "dismissed_version": null,
         "domain": "lovelace",
         "is_persistent": false,
-        "issue_id": "yaml_mode_deprecated"
+        "issue_id": "yaml_mode_deprecated",
+        "config_entry_id": null,
+        "config_subentry_id": null
       }
     ]
   }

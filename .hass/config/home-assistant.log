@@ -1,6 +1,4 @@
-2026-07-31 20:07:32.780 WARNING (Recorder) [homeassistant.components.recorder.util] The system could not validate that the sqlite3 database at //config/home-assistant_v2.db was shutdown cleanly
-2026-07-31 20:07:32.793 WARNING (Recorder) [homeassistant.components.recorder.util] Ended unfinished session (id=13 from 2026-07-30 20:19:21.614680)
-2026-07-31 20:07:33.863 WARNING (ImportExecutor_0) [py.warnings] /usr/local/lib/python3.14/site-packages/rich/segment.py:547: SyntaxWarning: 'return' in a 'finally' block
-  return
-
-2026-07-31 20:07:37.588 WARNING (MainThread) [homeassistant.components.http.ban] Login attempt or request with invalid authentication from text-lb.esams.wikimedia.org (185.15.59.224). Requested URL: '/api/websocket'. (Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36)
+2026-12-11 23:03:03.439+00:00 WARNING (Recorder) [homeassistant.components.recorder.util] The system could not validate that the sqlite3 database at /config/home-assistant_v2.db was shutdown cleanly
+2026-12-11 23:03:03.453+00:00 WARNING (Recorder) [homeassistant.components.recorder.util] Ended unfinished session (id=14 from 2026-07-31 20:07:32.777822)
+2026-12-11 23:03:35.599+00:00 WARNING (MainThread) [homeassistant.components.http.ban] Login attempt or request with invalid authentication from 172.67.68.101 (172.67.68.101). Requested URL: '/api/websocket'. (Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36)
+2026-12-11 23:03:35.854+00:00 WARNING (MainThread) [homeassistant.components.http.ban] Login attempt or request with invalid authentication from 172.67.68.101 (172.67.68.101). Requested URL: '/api/websocket'. (Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36)
