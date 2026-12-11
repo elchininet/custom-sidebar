@@ -68,7 +68,7 @@ These options are intended to change the functionality of the sidebar and to cha
 | target                    | String  | no        | Specifies the [target property] of the sidebar item |
 | on_click                  | [action](./the-on-click-property)  | no     | It allows to execute actions when the sidebar item is clicked. Consult [the on_click property](./the-on-click-property) section for more details |
 | attributes<sup>\*</sup>   | String or Object | no | Object (or a template string which returns an object) that defines a group of attributes that will be applied to the sidebar item. The properties of this object must be strings, numbers or booleans |
-| divider                   | Boolean | no        | Adds a divider line below the item |
+| divider<sup>\*</sup>      | Boolean or String | no        | Adds a divider line below the item |
 | new_item                  | Boolean | no        | Set this property to `true` to create a new item in the sidebar. If you use this property you need to provide an `icon` property and either a `href` or an `on_click` property |
 | section_header            | Boolean | no        | Set this property to `true` to create a section header. Sections headers are intended to create a non-interactive header for a group of items, consisting of just a text and an optional info text. This property can only be set in an item with a property `new_item` set in true. |
 

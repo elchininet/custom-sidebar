@@ -797,16 +797,16 @@ test.describe('order item property', () => {
             error: `${ERROR_PREFIX} in dev, "item" property should be a string`
         },
         {
-            title: 'should throw an error if the "divider" property is not a boolean',
+            title: 'should throw an error if the "divider" property is not a boolean or a string',
             json: {
                 order: [
                     {
                         item: 'config',
-                        divider: 'true'
+                        divider: ['true']
                     }
                 ]
             },
-            error: `${ERROR_PREFIX} in config, "divider" property should be a boolean`
+            error: `${ERROR_PREFIX} in config, "divider" property should be a boolean or a string`
         },
         {
             title: 'should throw an error if the "divider_color" property is not a string',
