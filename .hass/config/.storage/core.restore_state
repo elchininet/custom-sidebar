@@ -4,42 +4,49 @@
   "key": "core.restore_state",
   "data": [
     {
-      "state": {"entity_id":"conversation.home_assistant","state":"unknown","attributes":{"friendly_name":"Home Assistant","supported_features":1},"last_changed":"2026-07-31T20:07:33.430771+00:00","last_reported":"2026-07-31T20:07:33.430771+00:00","last_updated":"2026-07-31T20:07:33.430771+00:00","context":{"id":"01KYWWM29PMQDAETTN2SSQT88E","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"conversation.home_assistant","state":"unknown","attributes":{"friendly_name":"Home Assistant","supported_features":1},"last_changed":"2026-12-11T23:03:04.875948+00:00","last_reported":"2026-12-11T23:03:04.875948+00:00","last_updated":"2026-12-11T23:03:04.875948+00:00","context":{"id":"01M9KNH1XB07DAJ7MSA8BMVJ6D","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-07-31T20:07:34.742321+00:00"
+      "last_seen": "2026-12-11T23:03:53.228104+00:00",
+      "entity_registry_id": null
     },
     {
-      "state": {"entity_id":"event.backup_automatic_backup","state":"unknown","attributes":{"event_types":["completed","failed","in_progress"],"event_type":null,"friendly_name":"Backup Automatic backup"},"last_changed":"2026-07-31T20:07:33.472192+00:00","last_reported":"2026-07-31T20:07:33.472192+00:00","last_updated":"2026-07-31T20:07:33.472192+00:00","context":{"id":"01KYWWM2B0HT6Q88JJQ20J9SH0","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"event.backup_automatic_backup","state":"unknown","attributes":{"event_types":["completed","failed","in_progress"],"event_type":null,"friendly_name":"Backup Automatic backup"},"last_changed":"2026-12-11T23:03:04.894296+00:00","last_reported":"2026-12-11T23:03:04.894296+00:00","last_updated":"2026-12-11T23:03:04.894296+00:00","context":{"id":"01M9KNH1XYBGMA5KD2K4RXN2EZ","parent_id":null,"user_id":null}},
       "extra_data": {
         "last_event_type": null,
         "last_event_attributes": null
       },
-      "last_seen": "2026-07-31T20:07:34.742321+00:00"
+      "last_seen": "2026-12-11T23:03:53.228104+00:00",
+      "entity_registry_id": "e68f62a20287f090aa363b43ee3ac19b"
     },
     {
-      "state": {"entity_id":"tts.google_en_com","state":"unknown","attributes":{"friendly_name":"Google Translate en com"},"last_changed":"2026-07-31T20:07:33.709618+00:00","last_reported":"2026-07-31T20:07:33.709618+00:00","last_updated":"2026-07-31T20:07:33.709618+00:00","context":{"id":"01KYWWM2JDYVVFF7DX5QEQV29A","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"tts.google_en_com","state":"unknown","attributes":{"friendly_name":"Google Translate en com"},"last_changed":"2026-12-11T23:03:05.207717+00:00","last_reported":"2026-12-11T23:03:05.207717+00:00","last_updated":"2026-12-11T23:03:05.207717+00:00","context":{"id":"01M9KNH27QXVFEF6K61HGPYZ10","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-07-31T20:07:34.742321+00:00"
+      "last_seen": "2026-12-11T23:03:53.228104+00:00",
+      "entity_registry_id": "1849171f5c5282292f93610aef86babc"
     },
     {
-      "state": {"entity_id":"person.test","state":"unknown","attributes":{"editable":true,"id":"test","device_trackers":[],"in_zones":[],"source":"person.test","user_id":"ec313e3c38fb4d60b44e0db03cdc1250","friendly_name":"Test"},"last_changed":"2026-07-31T20:07:33.711756+00:00","last_reported":"2026-07-31T20:07:33.711756+00:00","last_updated":"2026-07-31T20:07:33.711756+00:00","context":{"id":"01KYWWM2JF8TQK4ZK1X9BZ061A","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"input_boolean.my_switch","state":"off","attributes":{"editable":false,"friendly_name":"My Switch"},"last_changed":"2026-12-11T23:03:05.214141+00:00","last_reported":"2026-12-11T23:03:05.214141+00:00","last_updated":"2026-12-11T23:03:05.214141+00:00","context":{"id":"01M9KNH27YKFP5RKJ2RS6N4E1S","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-07-31T20:07:34.742321+00:00"
+      "last_seen": "2026-12-11T23:03:53.228104+00:00",
+      "entity_registry_id": "3e2b7ad9842bc6a3fbfeb56a91170d5e"
     },
     {
-      "state": {"entity_id":"timer.laundry","state":"idle","attributes":{"duration":"0:01:00","editable":false,"last_transition":null},"last_changed":"2026-07-31T20:07:33.711865+00:00","last_reported":"2026-07-31T20:07:33.711865+00:00","last_updated":"2026-07-31T20:07:33.711865+00:00","context":{"id":"01KYWWM2JFJDZ2MHTWY6FZCJT0","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"person.test","state":"unknown","attributes":{"editable":true,"id":"test","device_trackers":[],"in_zones":[],"user_id":"ec313e3c38fb4d60b44e0db03cdc1250","friendly_name":"Test"},"last_changed":"2026-12-11T23:03:05.214330+00:00","last_reported":"2026-12-11T23:03:05.716575+00:00","last_updated":"2026-12-11T23:03:05.716575+00:00","context":{"id":"01M9KNH2QMGNXFTW97SFVDJV2A","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-07-31T20:07:34.742321+00:00"
+      "last_seen": "2026-12-11T23:03:53.228104+00:00",
+      "entity_registry_id": "129942a52b081c6ad1d0f0f08aff6f5b"
     },
     {
-      "state": {"entity_id":"input_boolean.my_switch","state":"off","attributes":{"editable":false,"friendly_name":"My Switch"},"last_changed":"2026-07-31T20:07:33.711932+00:00","last_reported":"2026-07-31T20:07:33.711932+00:00","last_updated":"2026-07-31T20:07:33.711932+00:00","context":{"id":"01KYWWM2JFD2H0NJBYJAQAM7G8","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"input_select.fan_speed","state":"1","attributes":{"options":["1","2","3"],"editable":false,"icon":"mdi:fan-plus","friendly_name":"Fan Speed"},"last_changed":"2026-12-11T23:03:05.214546+00:00","last_reported":"2026-12-11T23:03:05.214546+00:00","last_updated":"2026-12-11T23:03:05.214546+00:00","context":{"id":"01M9KNH27YM8Y3MYYPFM7PQV5V","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-07-31T20:07:34.742321+00:00"
+      "last_seen": "2026-12-11T23:03:53.228104+00:00",
+      "entity_registry_id": "7b30b6d57494663c4b7ce97ac3db4f39"
     },
     {
-      "state": {"entity_id":"input_select.fan_speed","state":"1","attributes":{"options":["1","2","3"],"editable":false,"icon":"mdi:fan-plus","friendly_name":"Fan Speed"},"last_changed":"2026-07-31T20:07:33.712007+00:00","last_reported":"2026-07-31T20:07:33.712007+00:00","last_updated":"2026-07-31T20:07:33.712007+00:00","context":{"id":"01KYWWM2JGNW7PGVN26VNX9F6Y","parent_id":null,"user_id":null}},
+      "state": {"entity_id":"timer.laundry","state":"idle","attributes":{"duration":"0:01:00","editable":false,"last_transition":null},"last_changed":"2026-12-11T23:03:05.214676+00:00","last_reported":"2026-12-11T23:03:05.214676+00:00","last_updated":"2026-12-11T23:03:05.214676+00:00","context":{"id":"01M9KNH27YA6CMVVNNTFKAJSRD","parent_id":null,"user_id":null}},
       "extra_data": null,
-      "last_seen": "2026-07-31T20:07:34.742321+00:00"
+      "last_seen": "2026-12-11T23:03:53.228104+00:00",
+      "entity_registry_id": "338c38c5d1d9929b630dc73ad383db70"
     }
   ]
 }

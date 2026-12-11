@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "bluetooth.event_driven_history",
+  "data": {
+    "sources": {},
+    "advertisements": {
+      "connectable": false,
+      "expire_seconds": 900,
+      "discovered_device_advertisement_datas": {},
+      "discovered_device_timestamps": {},
+      "discovered_device_raw": {}
+    }
+  }
+}
