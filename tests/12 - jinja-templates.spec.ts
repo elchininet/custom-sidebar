@@ -145,6 +145,36 @@ test('if the hide property is a template, item should get hidden when the templa
 
 });
 
+test('if the divider property is a template, item should add a divider to the item when the template evaluates to true', async ({ page }) => {
+
+    await fulfillJson(
+        page,
+        {
+            order: [
+                {
+                    item: 'activity',
+                    divider: '{{ is_state("input_boolean.my_switch", "on") }}'
+                }
+            ]
+        }
+    );
+
+    const logBook = getSidebarItem(page, HREFS.ACTIVITY);
+
+    await navigateHome(page);
+
+    await expect(logBook).not.toHaveAttribute('data-divider');
+
+    await haSwitchStateRequest(page, true);
+
+    await expect(logBook).toHaveAttribute('data-divider');
+
+    await haSwitchStateRequest(page, false);
+
+    await expect(logBook).not.toHaveAttribute('data-divider');
+
+});
+
 [
     {
         title: 'variables should be included in the templates',
